@@ -1,0 +1,196 @@
+{
+	"open": true,
+	"level": 5,
+	"v": 8,
+	"apps": [
+		{
+			"name": "GoodsMerge1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g1.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g2.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge3",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g3.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge4",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g4.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge5",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g5.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge6",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g6.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge7",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g7.gif",
+			"weight": 150
+		},
+		{
+			"name": "GoodsMerge8",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.goodsmerge",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://www.minigame.io/gif/g8.gif",
+			"weight": 150
+		},
+		{
+			"name": "WoodNuts1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.screw",
+			"ios": "https://apps.apple.com/us/app/id6503929975",
+			"imageUrl": "https://www.minigame.io/gif/woods1.gif",
+			"weight": 120
+		},
+		{
+			"name": "WoodNuts2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.screw",
+			"ios": "https://apps.apple.com/us/app/id6503929975",
+			"imageUrl": "https://www.minigame.io/gif/woods2.gif",
+			"weight": 120
+		},
+		{
+			"name": "WoodNuts3",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.screw",
+			"ios": "https://apps.apple.com/us/app/id6503929975",
+			"imageUrl": "https://www.minigame.io/gif/woods3.gif",
+			"weight": 120
+		},
+		{
+			"name": "WoodNuts4",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.screw",
+			"ios": "https://apps.apple.com/us/app/id6503929975",
+			"imageUrl": "https://www.minigame.io/gif/woods4.gif",
+			"weight": 120
+		},
+		{
+			"name": "WoodNuts5",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.screw",
+			"ios": "https://apps.apple.com/us/app/id6503929975",
+			"imageUrl": "https://www.minigame.io/gif/woods5.gif",
+			"weight": 120
+		},
+		{
+			"name": "NutsOut1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.nutsout",
+			"ios": "https://apps.apple.com/us/app/id6683304227",
+			"imageUrl": "https://www.minigame.io/gif/nuts1.gif",
+			"weight": 80
+		},
+		{
+			"name": "NutsOut2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.nutsout",
+			"ios": "https://apps.apple.com/us/app/id6683304227",
+			"imageUrl": "https://www.minigame.io/gif/nuts2.gif",
+			"weight": 80
+		},
+		{
+			"name": "NutsOut3",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.nutsout",
+			"ios": "https://apps.apple.com/us/app/id6683304227",
+			"imageUrl": "https://www.minigame.io/gif/nuts3.gif",
+			"weight": 80
+		},
+		{
+			"name": "TripleRotate1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.triplerotate",
+			"ios": "https://apps.apple.com/us/app/id6743780694",
+			"imageUrl": "https://funspacegame.github.io/gif/triple1.gif",
+			"weight": 200
+		},
+		{
+			"name": "TripleRotate2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.triplerotate",
+			"ios": "https://apps.apple.com/us/app/id6743780694",
+			"imageUrl": "https://funspacegame.github.io/gif/triple2.gif",
+			"weight": 200
+		},
+		{
+			"name": "TripleRotate3",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.triplerotate",
+			"ios": "https://apps.apple.com/us/app/id6743780694",
+			"imageUrl": "https://funspacegame.github.io/gif/triple3.gif",
+			"weight": 200
+		},
+		{
+			"name": "HoleSwallow3",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.holeswallow",
+			"ios": "https://apps.apple.com/us/app/id6748628998",
+			"imageUrl": "https://funspacegame.github.io/gif/hole3.gif",
+			"weight": 500
+		},
+		{
+			"name": "HoleSwallow4",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.holeswallow",
+			"ios": "https://apps.apple.com/us/app/id6748628998",
+			"imageUrl": "https://funspacegame.github.io/gif/hole4.gif",
+			"weight": 500
+		},
+		{
+			"name": "SkewerMaster1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.skewer",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://funspacegame.github.io/gif/skewer1.gif",
+			"weight": 2000
+		},
+		{
+			"name": "SkewerMaster2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.skewer",
+			"ios": "https://apps.apple.com/us/app/id6463769915",
+			"imageUrl": "https://funspacegame.github.io/gif/skewer2.gif",
+			"weight": 2000
+		},
+		{
+			"name": "Pupzle1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.queen.logic",
+			"ios": "https://apps.apple.com/us/app/id6779622309",
+			"imageUrl": "https://funspacegame.github.io/gif/pupzle_1.gif",
+			"weight": 4000
+		},
+		{
+			"name": "Pupzle2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.queen.logic",
+			"ios": "https://apps.apple.com/us/app/id6779622309",
+			"imageUrl": "https://funspacegame.github.io/gif/pupzle_2.gif",
+			"weight": 4000
+		},
+		{
+			"name": "DiamondColor1",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.diamondcolor",
+			"ios": "https://apps.apple.com/us/app/id6762190414",
+			"imageUrl": "https://funspacegame.github.io/gif/diamond1.gif",
+			"weight": 4000
+		},
+		{
+			"name": "DiamondColor2",
+			"google": "https://play.google.com/store/apps/details?id=com.funspace.diamondcolor",
+			"ios": "https://apps.apple.com/us/app/id6762190414",
+			"imageUrl": "https://funspacegame.github.io/gif/diamond2.gif",
+			"weight": 4000
+		}
+	]
+}

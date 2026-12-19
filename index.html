@@ -1,711 +1,172 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fun Space — Casual Game Studio</title>
-    <meta name="description" content="Fun Space Limited is a casual game studio crafting bright, easy-to-play mobile games for players around the world.">
-
-    <meta property="og:title" content="Fun Space — Casual Game Studio">
-    <meta property="og:site_name" content="Fun Space">
-    <meta property="og:description" content="A casual game studio crafting bright, easy-to-play mobile games.">
-    <meta property="og:url" content="https://funspacegame.github.io/">
-    <meta property="og:image" content="https://funspacegame.github.io/static/logo.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #fbfbfd;
-            --bg-soft: #f3f3f8;
-            --surface: rgba(20, 18, 40, 0.025);
-            --surface-2: rgba(20, 18, 40, 0.05);
-            --line: rgba(20, 18, 40, 0.10);
-            --line-soft: rgba(20, 18, 40, 0.07);
-            --ink: #16151f;
-            --muted: #5e5c72;
-            --faint: #8b8a9c;
-            --accent: #6b46ff;
-            --accent-2: #11b387;
-            --radius: 18px;
-            --display: "Space Grotesk", system-ui, sans-serif;
-            --body: "Inter", system-ui, -apple-system, sans-serif;
-        }
-
-        * { box-sizing: border-box; }
-
-        html {
-            scroll-behavior: smooth;
-            background: var(--bg);
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            margin: 0;
-            min-width: 320px;
-            color: var(--ink);
-            font-family: var(--body);
-            line-height: 1.6;
-            background:
-                radial-gradient(1100px 620px at 78% -8%, rgba(124, 92, 255, 0.12), transparent 60%),
-                radial-gradient(900px 560px at 6% 4%, rgba(24, 211, 155, 0.10), transparent 55%),
-                var(--bg);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        a { color: inherit; text-decoration: none; }
-        img { display: block; }
-
-        h1, h2, h3 {
-            font-family: var(--display);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin: 0;
-        }
-
-        p { margin: 0; }
-
-        .page {
-            width: min(1180px, calc(100% - 40px));
-            margin: 0 auto;
-        }
-
-        /* ---------- Nav ---------- */
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            backdrop-filter: blur(14px);
-            background: rgba(251, 251, 253, 0.72);
-            border-bottom: 1px solid var(--line-soft);
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 16px 0;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-family: var(--display);
-            font-weight: 700;
-            font-size: 17px;
-            letter-spacing: -0.01em;
-        }
-
-        .brand img {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            object-fit: contain;
-            background: var(--surface-2);
-            padding: 4px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .nav-links a {
-            padding: 9px 15px;
-            border-radius: 10px;
-            color: var(--muted);
-            font-size: 14px;
-            font-weight: 500;
-            transition: color .2s, background .2s;
-        }
-
-        .nav-links a:hover { color: var(--ink); background: var(--surface); }
-
-        .nav-cta {
-            padding: 10px 18px;
-            border-radius: 999px;
-            background: var(--ink);
-            color: var(--bg);
-            font-size: 14px;
-            font-weight: 600;
-            transition: transform .2s, opacity .2s;
-        }
-        .nav-cta:hover { transform: translateY(-1px); opacity: .9; }
-
-        @media (max-width: 720px) {
-            .nav-links { display: none; }
-        }
-
-        /* ---------- Hero ---------- */
-        .hero {
-            position: relative;
-            padding: 86px 0 60px;
-            text-align: center;
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 7px 15px 7px 11px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--surface);
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 28px;
-        }
-        .pill .dot {
-            width: 7px; height: 7px; border-radius: 50%;
-            background: var(--accent-2);
-            box-shadow: 0 0 0 4px rgba(24, 211, 155, 0.18);
-        }
-
-        .hero h1 {
-            font-size: clamp(40px, 7vw, 78px);
-            line-height: 1.02;
-            margin: 0 auto;
-            max-width: 16ch;
-        }
-        .hero h1 .grad {
-            background: linear-gradient(120deg, var(--accent) 10%, var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .hero .lead {
-            max-width: 56ch;
-            margin: 26px auto 0;
-            color: var(--muted);
-            font-size: clamp(16px, 1.7vw, 19px);
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 38px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 14px 26px;
-            border-radius: 999px;
-            font-family: var(--body);
-            font-size: 15px;
-            font-weight: 600;
-            transition: transform .2s, opacity .2s, background .2s, border-color .2s;
-        }
-        .btn-primary {
-            background: linear-gradient(120deg, var(--accent), #5b7bff);
-            color: #fff;
-            box-shadow: 0 14px 40px rgba(124, 92, 255, 0.35);
-        }
-        .btn-primary:hover { transform: translateY(-2px); }
-        .btn-ghost {
-            border: 1px solid var(--line);
-            color: var(--ink);
-            background: var(--surface);
-        }
-        .btn-ghost:hover { background: var(--surface-2); border-color: rgba(20, 18, 40, 0.18); }
-
-        /* floating icon marquee */
-        .hero-strip {
-            margin-top: 64px;
-            position: relative;
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-        }
-        .marquee {
-            display: flex;
-            gap: 22px;
-            width: max-content;
-            animation: scroll 32s linear infinite;
-        }
-        .marquee:hover { animation-play-state: paused; }
-        @keyframes scroll {
-            to { transform: translateX(-50%); }
-        }
-        .marquee img {
-            width: 92px;
-            height: 92px;
-            border-radius: 22px;
-            object-fit: cover;
-            border: 1px solid var(--line);
-            box-shadow: 0 16px 36px rgba(20, 18, 40, 0.12);
-        }
-
-        /* ---------- Section scaffolding ---------- */
-        section { padding: 78px 0; }
-
-        .sec-head {
-            max-width: 640px;
-            margin-bottom: 46px;
-        }
-        .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-
-        .kicker {
-            display: inline-block;
-            color: var(--accent-2);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-        .sec-head h2 {
-            font-size: clamp(28px, 4vw, 44px);
-            line-height: 1.08;
-        }
-        .sec-head p {
-            margin-top: 16px;
-            color: var(--muted);
-            font-size: 17px;
-        }
-
-        /* ---------- Games grid ---------- */
-        .games {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .game-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            padding: 22px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--surface);
-            overflow: hidden;
-            transition: transform .25s, border-color .25s, background .25s;
-        }
-        .game-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(420px 200px at 80% -10%, rgba(124,92,255,0.18), transparent 70%);
-            opacity: 0;
-            transition: opacity .3s;
-        }
-        .game-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(20, 18, 40, 0.18);
-            background: var(--surface-2);
-        }
-        .game-card:hover::before { opacity: 1; }
-
-        .game-card .top {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        .game-card .icon {
-            width: 72px;
-            height: 72px;
-            border-radius: 18px;
-            object-fit: cover;
-            flex-shrink: 0;
-            box-shadow: 0 10px 24px rgba(20, 18, 40, 0.12);
-        }
-        .game-card h3 {
-            font-size: 19px;
-            line-height: 1.2;
-        }
-        .game-card .tag {
-            margin-top: 5px;
-            color: var(--faint);
-            font-size: 13px;
-            font-weight: 500;
-        }
-        .game-card .desc {
-            position: relative;
-            margin-top: 18px;
-            color: var(--muted);
-            font-size: 14.5px;
-            flex-grow: 1;
-        }
-        .game-card .play {
-            position: relative;
-            margin-top: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: var(--ink);
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .game-card .play .arrow { transition: transform .25s; }
-        .game-card:hover .play .arrow { transform: translateX(4px); }
-
-        /* ---------- Studio / values ---------- */
-        .values {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-        .value {
-            padding: 30px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--surface);
-        }
-        .value .num {
-            font-family: var(--display);
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--accent);
-            letter-spacing: 0.1em;
-        }
-        .value h3 {
-            margin-top: 14px;
-            font-size: 20px;
-        }
-        .value p {
-            margin-top: 10px;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        /* ---------- Stats row ---------- */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 26px;
-        }
-        .stat {
-            text-align: center;
-            padding: 28px 18px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: var(--surface);
-        }
-        .stat strong {
-            display: block;
-            font-family: var(--display);
-            font-size: clamp(30px, 4vw, 42px);
-            font-weight: 600;
-            background: linear-gradient(120deg, var(--accent), var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .stat span {
-            display: block;
-            margin-top: 8px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* ---------- CTA band ---------- */
-        .cta {
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-            padding: 64px 32px;
-            border: 1px solid var(--line);
-            border-radius: 28px;
-            background:
-                radial-gradient(700px 300px at 50% 0%, rgba(124,92,255,0.22), transparent 70%),
-                var(--bg-soft);
-        }
-        .cta h2 {
-            font-size: clamp(28px, 4.4vw, 46px);
-            line-height: 1.06;
-            max-width: 18ch;
-            margin: 0 auto;
-        }
-        .cta p {
-            max-width: 50ch;
-            margin: 18px auto 0;
-            color: var(--muted);
-            font-size: 17px;
-        }
-        .cta .store-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 32px;
-        }
-        .store-badge img { height: 50px; width: auto; }
-
-        /* ---------- Footer ---------- */
-        footer {
-            border-top: 1px solid var(--line-soft);
-            padding: 40px 0;
-        }
-        .foot-inner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            color: var(--faint);
-            font-size: 14px;
-        }
-        .foot-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
-        .foot-links a { color: var(--muted); transition: color .2s; }
-        .foot-links a:hover { color: var(--ink); }
-
-        @media (max-width: 880px) {
-            .games, .values, .stats { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 560px) {
-            .games, .values, .stats { grid-template-columns: 1fr; }
-            section { padding: 56px 0; }
-            .hero { padding-top: 56px; }
-            .marquee img { width: 76px; height: 76px; border-radius: 18px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .marquee { animation: none; }
-            * { scroll-behavior: auto; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FunSpace | Casual Mobile Games</title>
+  <meta name="description" content="Discover FunSpace mobile games. Unravel knitted pictures in Yarn Merge, lead a colony in Pixel Ants or find a home for every puppy in Dogdoku.">
+  <link rel="canonical" href="https://www.minigame.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FunSpace">
+  <meta property="og:title" content="FunSpace | Casual Mobile Games">
+  <meta property="og:description" content="Discover FunSpace mobile games. Unravel knitted pictures in Yarn Merge, lead a colony in Pixel Ants or find a home for every puppy in Dogdoku.">
+  <meta property="og:url" content="https://www.minigame.io/">
+  <meta property="og:image" content="https://www.minigame.io/assets/brand/share.jpg">
+  <link rel="icon" href="/assets/brand/icon.webp">
+  <link rel="apple-touch-icon" href="/static/logo.png">
+  <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
-    <header class="nav">
-        <div class="page nav-inner">
-            <a class="brand" href="/">
-                <img src="static/logo.png" alt="Fun Space logo">
-                <span>Fun Space</span>
-            </a>
-            <nav class="nav-links" aria-label="Primary">
-                <a href="#games">Games</a>
-                <a href="#studio">Studio</a>
-                <a href="#support">Support</a>
-            </nav>
-            <a class="nav-cta" href="#games">Play now</a>
+<body id="top" class="home">
+  <!-- Generated by _site-src/build.mjs -->
+  <header class="topbar">
+    <div class="wrap nav-row">
+      <a class="brand" href="/" aria-label="FunSpace home">
+        <img src="/assets/brand/icon.webp" alt="FunSpace" width="86" height="86">
+      </a>
+      <nav id="nav" aria-label="Main menu">
+        <a href="/" aria-current="page"><svg class="icon home" aria-hidden="true"><use href="/assets/icons.svg#home"/></svg>Home</a>
+        <a href="/#games"><svg class="icon games" aria-hidden="true"><use href="/assets/icons.svg#games"/></svg>Games</a>
+        <a href="/fun/"><svg class="icon about" aria-hidden="true"><use href="/assets/icons.svg#about"/></svg>About Us</a>
+        <a href="/#support"><svg class="icon support" aria-hidden="true"><use href="/assets/icons.svg#support"/></svg>Support</a>
+      </nav>
+      <button class="button surprise" data-choices="yarnmerge pixelants dogdoku diamondcolor skewer hole triplerotate juicerun balloonbounce goodsmerge" hidden><svg class="icon dice" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg>Surprise Me</button>
+      <button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg><svg class="icon close" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr-only">FunSpace mobile games</h1>
+    <div class="banner">
+      <div class="key-art"><img src="/assets/brand/funspace.webp" srcset="/assets/brand/funspace-small.webp 1088w, /assets/brand/funspace.webp 2560w" sizes="(max-width: 620px) 119vw, 100vw" fetchpriority="high" width="2560" height="1440" alt="FunSpace with the Juice Run cup, colorful balloons, a knitted bunny and a tiny ant"></div>
+      <a class="scroll" href="#games" aria-label="Explore games"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+    </div>
+    <section id="games" class="wrap collection">
+      <div class="section-head">
+        <h2><img class="controller" src="/assets/brand/controller.svg" width="62" height="54" alt="">Our Games</h2>
+        <div class="filters" role="group" aria-label="Filter games" hidden>
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Match</button>
+          <button aria-pressed="false">Puzzle</button>
+          <button aria-pressed="false">Arcade</button>
         </div>
-    </header>
-
-    <main>
-        <!-- Hero -->
-        <section class="hero">
-            <div class="page">
-                <span class="pill"><span class="dot"></span> Casual game studio · Fun Space Limited</span>
-                <h1>Tiny games,<br><span class="grad">big little moments.</span></h1>
-                <p class="lead">Bright, easy-to-play mobile games — made for any spare minute.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="#games">Explore our games</a>
-                    <a class="btn btn-ghost" href="#studio">About the studio</a>
-                </div>
-            </div>
-
-            <div class="hero-strip">
-                <div class="marquee">
-                    <img src="assets/game-icons/pixelants.jpg" alt="Pixel Ants - Swarm Hunt">
-                    <img src="assets/game-icons/diamondcolor.png" alt="Diamond Coloring">
-                    <img src="assets/game-icons/hole.png" alt="Hole Swallow All">
-                    <img src="assets/game-icons/balloon.png" alt="Thorn And Balloons">
-                    <img src="assets/game-icons/triple.png" alt="Triple Rotate">
-                    <img src="assets/game-icons/juice.png" alt="Juice Run">
-                    <img src="assets/game-icons/goodsmerge.png" alt="Goods Merge">
-                    <!-- duplicate for seamless loop -->
-                    <img src="assets/game-icons/pixelants.jpg" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/diamondcolor.png" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/hole.png" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/balloon.png" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/triple.png" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/juice.png" alt="" aria-hidden="true">
-                    <img src="assets/game-icons/goodsmerge.png" alt="" aria-hidden="true">
-                </div>
-            </div>
-        </section>
-
-        <!-- Games -->
-        <section id="games">
-            <div class="page">
-                <div class="sec-head">
-                    <span class="kicker">Our games</span>
-                    <h2>A catalog built around simple, satisfying ideas.</h2>
-                    <p>Every title is tuned for clear goals and playful feedback.</p>
-                </div>
-
-                <div class="games">
-                    <a class="game-card" href="/pixelants/index.html">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/pixelants.jpg" alt="Pixel Ants - Swarm Hunt">
-                            <div>
-                                <h3>Pixel Ants</h3>
-                                <div class="tag">Strategy · Puzzle</div>
-                            </div>
-                        </div>
-                        <p class="desc">Command a colorful ant swarm, plan every route, and reveal delightful pixel art.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" href="/yarnmerge/index.html">
-                        <div class="top">
-                            <img class="icon" src="yarnmerge/assets/icon.webp" alt="Yarn Merge - Wool Loops">
-                            <div>
-                                <h3>Yarn Merge</h3>
-                                <div class="tag">Merge · Puzzle</div>
-                            </div>
-                        </div>
-                        <p class="desc">Wind colorful yarn onto spools and merge matching triples to unravel knitted pictures.</p>
-                        <span class="play">Explore <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" href="/diamondcolor/index.html">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/diamondcolor.png" alt="Diamond Coloring">
-                            <div>
-                                <h3>Diamond Coloring</h3>
-                                <div class="tag">Jewel sort · Puzzle</div>
-                            </div>
-                        </div>
-                        <p class="desc">Sort sparkling gems and reveal colorful pixel-art puzzles, one satisfying match at a time.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" href="/hole/index.html">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/hole.png" alt="Hole Swallow All">
-                            <div>
-                                <h3>Hole Swallow All</h3>
-                                <div class="tag">Arcade · Casual</div>
-                            </div>
-                        </div>
-                        <p class="desc">Grow your hole, swallow everything in sight, and clear playful stages with ease.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8819166580229343444">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/balloon.png" alt="Thorn And Balloons">
-                            <div>
-                                <h3>Thorn And Balloons</h3>
-                                <div class="tag">Aim · Puzzle</div>
-                            </div>
-                        </div>
-                        <p class="desc">Bounce, aim, and pop balloons through clever layouts that get smarter as you go.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8819166580229343444">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/triple.png" alt="Triple Rotate">
-                            <div>
-                                <h3>Triple Rotate</h3>
-                                <div class="tag">Match · Brain</div>
-                            </div>
-                        </div>
-                        <p class="desc">Rotate, align, and match tiles in a calm, tactile puzzle made for quick breaks.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8819166580229343444">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/juice.png" alt="Juice Run">
-                            <div>
-                                <h3>Juice Run</h3>
-                                <div class="tag">Runner · Casual</div>
-                            </div>
-                        </div>
-                        <p class="desc">Dash through colorful lanes, collect fruit, and blend the juiciest run possible.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-
-                    <a class="game-card" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8819166580229343444">
-                        <div class="top">
-                            <img class="icon" src="assets/game-icons/goodsmerge.png" alt="Goods Merge">
-                            <div>
-                                <h3>Goods Merge</h3>
-                                <div class="tag">Merge · Idle</div>
-                            </div>
-                        </div>
-                        <p class="desc">Combine goods, unlock new items, and grow a tidy, ever-rewarding collection.</p>
-                        <span class="play">Play <span class="arrow">→</span></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Studio -->
-        <section id="studio">
-            <div class="page">
-                <div class="sec-head">
-                    <span class="kicker">The studio</span>
-                    <h2>Designed to feel friendly from the very first tap.</h2>
-                    <p>We build casual games around three simple beliefs.</p>
-                </div>
-
-                <div class="values">
-                    <article class="value">
-                        <div class="num">01</div>
-                        <h3>Instant clarity</h3>
-                        <p>Understand what to do in seconds.</p>
-                    </article>
-                    <article class="value">
-                        <div class="num">02</div>
-                        <h3>Bright feedback</h3>
-                        <p>Every action feels playful and rewarding.</p>
-                    </article>
-                    <article class="value">
-                        <div class="num">03</div>
-                        <h3>Easy return</h3>
-                        <p>Built for quick breaks, anytime.</p>
-                    </article>
-                </div>
-
-                <div class="stats">
-                    <div class="stat"><strong>30+</strong><span>Casual games released</span></div>
-                    <div class="stat"><strong>Global</strong><span>Players across app stores</span></div>
-                    <div class="stat"><strong>iOS &amp; Android</strong><span>Available everywhere</span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section id="support">
-            <div class="page">
-                <div class="cta">
-                    <h2>Find your next favorite little game.</h2>
-                    <p>Download on the App Store and Google Play, or reach out for support.</p>
-                    <div class="store-row">
-                        <a class="store-badge" target="_blank" rel="noopener" href="https://apps.apple.com/us/developer/fun-space-limited/id1591562338" aria-label="Fun Space Limited on the App Store">
-                            <img src="static/img/store_ios.png" alt="Download on the App Store">
-                        </a>
-                        <a class="store-badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/dev?id=8819166580229343444" aria-label="Fun Space on Google Play">
-                            <img src="static/img/store_android.png" alt="Get it on Google Play">
-                        </a>
-                        <a class="btn btn-ghost" href="mailto:tinytapgame@gmail.com">Email support</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="page foot-inner">
-            <span>© Fun Space Limited</span>
-            <nav class="foot-links" aria-label="Footer">
-                <a href="mailto:tinytapgame@gmail.com">tinytapgame@gmail.com</a>
-                <a target="_blank" rel="noopener" href="https://www.minigame.io/privacy_lite.html">Privacy Policy</a>
-                <a target="_blank" rel="noopener" href="https://www.minigame.io/terms-of-service.html">Terms of Service</a>
-            </nav>
-        </div>
-    </footer>
+      </div>
+      <p class="sr-only" aria-live="polite" id="results"></p>
+      <div class="shelf">
+        <a class="card" href="/yarnmerge/" data-category="Match">
+          <img src="/yarnmerge/assets/cover.webp" width="448" height="448" alt="">
+          <span class="new">New</span>
+          <div class="card-copy">
+            <h3>Yarn Merge</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/pixelants/" data-category="Puzzle">
+          <img src="/pixelants/assets/cover.webp" width="448" height="448" alt="">
+          <span class="new">New</span>
+          <div class="card-copy">
+            <h3>Pixel Ants</h3>
+            <span>Puzzle</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/dogdoku/" data-category="Puzzle">
+          <img src="/dogdoku/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Dogdoku</h3>
+            <span>Puzzle</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/diamondcolor/" data-category="Puzzle">
+          <img src="/diamondcolor/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Diamond Coloring</h3>
+            <span>Puzzle</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/skewer/" data-category="Match">
+          <img src="/skewer/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Skewer Master</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/hole/" data-category="Arcade">
+          <img src="/hole/assets/cover.webp" width="448" height="448" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3>Hole Swallow All</h3>
+            <span>Arcade</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/triplerotate/" data-category="Match">
+          <img src="/triplerotate/assets/cover.webp" width="448" height="448" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3>Triple Rotate</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/juicerun/" data-category="Arcade">
+          <img src="/juicerun/assets/cover.webp" width="448" height="448" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3>Juice Run</h3>
+            <span>Arcade</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/balloonbounce/" data-category="Arcade">
+          <img src="/balloonbounce/assets/cover.webp" width="448" height="448" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3>Thorn and Balloons</h3>
+            <span>Arcade</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/goodsmerge/" data-category="Match">
+          <img src="/goodsmerge/assets/cover.webp" width="448" height="448" alt="" loading="lazy">
+          <div class="card-copy">
+            <h3>Goods Merge</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section id="studio" class="studio wrap">
+      <img src="/pixelants/assets/studio.webp" loading="lazy" width="1024" height="500" alt="Five ants carrying colorful pixel pictures">
+      <div>
+        <h2>Meet FunSpace</h2>
+        <p>Take a break with FunSpace! Lead a tiny ant colony, match three items on a shelf or see how many balloons you can pop in one shot.</p>
+        <a class="button" href="/fun/">About Us <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+      </div>
+    </section>
+    <section id="support" class="support-block wrap">
+      <div>
+        <h2>Need a hand?</h2>
+        <p>Tell us which game you’re playing, your device and what happened. A screenshot helps, too.</p>
+        <a class="help-link" href="/privacy_lite.html#refunds">Purchase and refund help <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+      </div>
+      <a class="button email" href="mailto:tinytapgame@gmail.com"><svg class="icon mail" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg>tinytapgame@gmail.com</a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="/" aria-label="FunSpace home">
+        <img src="/assets/brand/icon.webp" alt="FunSpace" width="86" height="86">
+      </a>
+      <span>© Fun Space Limited</span>
+      <nav aria-label="Footer">
+        <a href="/fun/">About Us</a>
+        <a href="/#support">Support</a>
+        <a href="/privacy_lite.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

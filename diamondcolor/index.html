@@ -1,413 +1,165 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Diamond Coloring - Jewel Sort</title>
-    <meta name="description" content="Diamond Coloring - Jewel Sort is a relaxing puzzle game where players sort, match, and place sparkling gems to reveal colorful pixel art.">
-
-    <meta property="og:title" content="Diamond Coloring - Jewel Sort">
-    <meta property="og:site_name" content="Fun Space Game">
-    <meta property="og:description" content="Sort sparkling diamonds, complete jewel trays, and reveal beautiful pixel art puzzles.">
-    <meta property="og:url" content="https://funspacegame.github.io/diamondcolor/index.html">
-    <meta property="og:image" content="https://funspacegame.github.io/diamondcolor/assets/screenshot-1.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #fbfbfd;
-            --bg-soft: #f3f3f8;
-            --surface: rgba(20, 18, 40, 0.025);
-            --surface-2: rgba(20, 18, 40, 0.05);
-            --line: rgba(20, 18, 40, 0.10);
-            --line-soft: rgba(20, 18, 40, 0.07);
-            --ink: #16151f;
-            --muted: #5e5c72;
-            --faint: #8b8a9c;
-            --accent: #6b46ff;
-            --accent-2: #11b387;
-            --display: "Space Grotesk", system-ui, sans-serif;
-            --body: "Inter", system-ui, -apple-system, sans-serif;
-        }
-
-        * { box-sizing: border-box; }
-
-        html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-
-        body {
-            margin: 0;
-            min-width: 320px;
-            color: var(--ink);
-            font-family: var(--body);
-            line-height: 1.6;
-            background:
-                radial-gradient(1100px 620px at 82% -8%, rgba(124, 92, 255, 0.12), transparent 60%),
-                radial-gradient(900px 560px at 4% 2%, rgba(24, 211, 155, 0.10), transparent 55%),
-                var(--bg);
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        a { color: inherit; text-decoration: none; }
-        img { display: block; }
-        h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-        p { margin: 0; }
-
-        .page { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 20px 0;
-        }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-            font-family: var(--display);
-            font-weight: 700;
-            font-size: 17px;
-        }
-        .brand-mark {
-            display: grid;
-            place-items: center;
-            width: 40px; height: 40px;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 20px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            box-shadow: 0 10px 24px rgba(107, 70, 255, 0.28);
-        }
-        .brand-icon {
-            width: 40px; height: 40px;
-            border-radius: 12px;
-            object-fit: cover;
-            box-shadow: 0 8px 20px rgba(20, 18, 40, 0.12);
-        }
-        .store-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            padding: 11px 20px;
-            border-radius: 999px;
-            color: #fff;
-            font-weight: 600;
-            background: var(--ink);
-            box-shadow: 0 10px 24px rgba(20, 18, 40, 0.14);
-            white-space: nowrap;
-            transition: transform .2s, opacity .2s;
-        }
-        .store-link:hover { transform: translateY(-1px); opacity: .9; }
-
-        .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-            align-items: center;
-            gap: 48px;
-            padding: 36px 0 64px;
-        }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin: 0 0 20px;
-            color: var(--accent-2);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        .eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 999px; background: var(--accent-2); }
-        h1 { margin: 0; max-width: 620px; font-size: clamp(34px, 5vw, 58px); line-height: 1.03; }
-        .intro { max-width: 600px; margin: 22px 0 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 20px); }
-        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
-        .store-badge { display: inline-flex; border: 0; }
-        .store-badge img { display: block; width: 172px; height: auto; }
-        .meta { display: grid; grid-template-columns: repeat(4, minmax(92px, 1fr)); gap: 12px; max-width: 620px; margin-top: 38px; }
-        .meta-item { padding: 16px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-        .meta-value { display: block; font-family: var(--display); font-size: 22px; font-weight: 600; }
-        .meta-label { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
-
-        .phone-stage { position: relative; display: grid; place-items: center; min-height: 560px; }
-        .phone {
-            position: relative;
-            width: min(330px, 86vw);
-            aspect-ratio: 9 / 16;
-            padding: 14px;
-            border: 10px solid #16151f;
-            border-radius: 38px;
-            background: #fff;
-            box-shadow: 0 40px 80px rgba(20, 18, 40, 0.22);
-            overflow: hidden;
-        }
-        .phone::before {
-            content: "";
-            position: absolute;
-            top: 12px; left: 50%;
-            width: 90px; height: 18px;
-            transform: translateX(-50%);
-            border-radius: 999px;
-            background: #16151f;
-            z-index: 2;
-        }
-        .game-preview { display: block; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: var(--bg-soft); }
-        .game-screenshot { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .float-card {
-            position: absolute;
-            right: 0; bottom: 60px;
-            width: 190px;
-            padding: 14px;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 24px 50px rgba(20, 18, 40, 0.16);
-        }
-        .mini-shot { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
-        .float-card span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 500; }
-
-        section { padding: 72px 0; }
-        .section-head { max-width: 680px; margin-bottom: 40px; }
-        h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; }
-        .section-head p { margin: 16px 0 0; color: var(--muted); font-size: 17px; }
-
-        .steps, .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .step, .feature { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-        .icon {
-            display: grid; place-items: center;
-            width: 44px; height: 44px;
-            margin-bottom: 18px;
-            border-radius: 12px;
-            color: #fff;
-            font-family: var(--display);
-            font-size: 18px;
-            font-weight: 700;
-            background: var(--accent);
-        }
-        .step:nth-child(2) .icon, .feature:nth-child(2) .icon { background: var(--accent-2); }
-        .step:nth-child(3) .icon, .feature:nth-child(3) .icon { background: #5b7bff; }
-        .step:nth-child(4) .icon, .feature:nth-child(4) .icon { background: #ff7aa8; }
-        h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.2; }
-        .step p, .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-        .showcase {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            align-items: center;
-            gap: 40px;
-            padding: 36px;
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            background: var(--surface);
-        }
-        .showcase-media { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-        .showcase-media img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 16px 34px rgba(20, 18, 40, 0.08); }
-        .showcase ul { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
-        .showcase li { position: relative; padding-left: 28px; color: var(--muted); }
-        .showcase li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-
-        .cta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 28px;
-            padding: 48px;
-            border-radius: 28px;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(700px 320px at 80% -20%, rgba(124, 92, 255, 0.5), transparent 70%),
-                linear-gradient(135deg, #1c1633, #2c2350);
-        }
-        .cta h2 { max-width: 640px; }
-        .cta p { max-width: 600px; margin: 14px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 17px; }
-
-        footer { border-top: 1px solid var(--line-soft); padding: 32px 0; color: var(--faint); text-align: center; font-size: 14px; }
-        footer a { color: var(--muted); font-weight: 500; }
-        footer a:hover { color: var(--ink); }
-
-        @media (max-width: 920px) {
-            .hero { grid-template-columns: 1fr; padding-top: 24px; }
-            .phone-stage { min-height: 520px; }
-            .float-card { right: 3%; }
-            .steps, .features { grid-template-columns: repeat(2, 1fr); }
-            .showcase { display: block; }
-            .showcase-content { margin-top: 28px; }
-            .cta { align-items: flex-start; flex-direction: column; }
-        }
-        @media (max-width: 620px) {
-            .page { width: min(100% - 24px, 1140px); }
-            .nav { align-items: center; }
-            .brand span { max-width: 150px; line-height: 1.15; }
-            .store-link { padding: 9px 14px; font-size: 14px; }
-            .meta { grid-template-columns: repeat(2, 1fr); }
-            .phone-stage { min-height: 470px; }
-            .phone { width: min(300px, 88vw); border-width: 8px; }
-            .float-card { width: 142px; right: 0; bottom: 32px; }
-            section { padding: 48px 0; }
-            .steps, .features, .showcase-media { grid-template-columns: 1fr; }
-            .step, .feature, .showcase, .cta { padding: 22px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diamond Coloring - Jewel Sort | FunSpace</title>
+  <meta name="description" content="Turn a tray of loose gems into a sparkling picture. Sort the colors and watch each tiny diamond find its place.">
+  <link rel="canonical" href="https://www.minigame.io/diamondcolor/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FunSpace">
+  <meta property="og:title" content="Diamond Coloring - Jewel Sort | FunSpace">
+  <meta property="og:description" content="Turn a tray of loose gems into a sparkling picture. Sort the colors and watch each tiny diamond find its place.">
+  <meta property="og:url" content="https://www.minigame.io/diamondcolor/">
+  <meta property="og:image" content="https://www.minigame.io/diamondcolor/assets/cover.webp">
+  <link rel="icon" href="/assets/brand/icon.webp">
+  <link rel="apple-touch-icon" href="/static/logo.png">
+  <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
-<body>
-<div class="page">
-    <header class="nav" aria-label="Site header">
-        <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">D</span>
-            <span>FunSpace</span>
+<body id="top" class="detail sky">
+  <!-- Generated by _site-src/build.mjs -->
+  <header class="topbar">
+    <div class="wrap nav-row">
+      <a class="brand" href="/" aria-label="FunSpace home">
+        <img src="/assets/brand/icon.webp" alt="FunSpace" width="86" height="86">
+      </a>
+      <nav id="nav" aria-label="Main menu">
+        <a href="/"><svg class="icon home" aria-hidden="true"><use href="/assets/icons.svg#home"/></svg>Home</a>
+        <a href="/#games" aria-current="page"><svg class="icon games" aria-hidden="true"><use href="/assets/icons.svg#games"/></svg>Games</a>
+        <a href="/fun/"><svg class="icon about" aria-hidden="true"><use href="/assets/icons.svg#about"/></svg>About Us</a>
+        <a href="/#support"><svg class="icon support" aria-hidden="true"><use href="/assets/icons.svg#support"/></svg>Support</a>
+      </nav>
+      <button class="button surprise" data-choices="yarnmerge pixelants dogdoku skewer hole triplerotate juicerun balloonbounce goodsmerge" hidden><svg class="icon dice" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg>Surprise Me</button>
+      <button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><svg class="icon menu" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg><svg class="icon close" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="game-hero">
+      <div class="wrap">
+        <a class="back" href="/#games"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>All Games</a>
+        <div class="game-layout">
+          <div class="game-info">
+            <img class="app-icon" src="/diamondcolor/assets/cover.webp" width="122" height="122" alt="">
+            <h1>Diamond Coloring</h1>
+            <p class="subtitle">Jewel Sort</p>
+            <p class="intro">Turn a tray of loose gems into a sparkling picture. Sort the colors and watch each tiny diamond find its place.</p>
+            <div id="download"><div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.funspace.diamondcolor" target="_blank" rel="noopener"><img src="/static/img/store_android.png" width="160" height="50" alt="Get it on Google Play"></a>
+          <a href="https://apps.apple.com/us/app/id6762190414" target="_blank" rel="noopener"><img src="/static/img/store_ios.png" width="160" height="50" alt="Download on the App Store"></a>
+        </div></div>
+            <a class="how-link" href="#how-to-play">How to play <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+          </div>
+          <div id="patterns" class="gallery" role="group" aria-label="Diamond Coloring screenshots">
+          <div class="screens">
+            <a class="screen" href="/diamondcolor/assets/screenshot-1.png" data-position="0">
+              <img src="/diamondcolor/assets/screenshot-1.png" alt="Diamond art · Board 1">
+            </a>
+            <a class="screen" href="/diamondcolor/assets/screenshot-2.png" data-position="1">
+              <img src="/diamondcolor/assets/screenshot-2.png" alt="Diamond art · Board 2">
+            </a>
+            <a class="screen" href="/diamondcolor/assets/screenshot-3.png" data-position="2">
+              <img src="/diamondcolor/assets/screenshot-3.png" alt="Diamond art · Board 3">
+            </a>
+            <a class="screen" href="/diamondcolor/assets/screenshot-4.png" data-position="-1">
+              <img src="/diamondcolor/assets/screenshot-4.png" alt="Diamond art · Board 4">
+            </a>
+          </div>
+          <div class="preview-nav" hidden>
+            <button aria-label="Previous screenshot" data-step="-1"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+            <div class="dots">
+              <button aria-label="Diamond art · Board 1" aria-pressed="true"></button>
+              <button aria-label="Diamond art · Board 2" aria-pressed="false"></button>
+              <button aria-label="Diamond art · Board 3" aria-pressed="false"></button>
+              <button aria-label="Diamond art · Board 4" aria-pressed="false"></button>
+            </div>
+            <button aria-label="Next screenshot" data-step="1"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+          </div>
+          <p class="caption" aria-live="polite">Diamond art · Board 1</p>
+          <dialog aria-label="Screenshot viewer">
+            <button class="exit" aria-label="Close screenshot"><svg class="icon close" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button>
+            <button aria-label="Previous screenshot" data-step="-1"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+            <img src="/diamondcolor/assets/screenshot-1.png" alt="Diamond art · Board 1">
+            <button aria-label="Next screenshot" data-step="1"><svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></button>
+          </dialog>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section id="how-to-play" class="wrap instructions">
+      <h2 id="play">How to play</h2>
+      <ol>
+        <li><h3>Find a color</h3><p>Pick a group of diamonds and look for spaces of the same color on the canvas.</p></li>
+        <li><h3>Use your tray</h3><p>Set gems aside to reach the ones underneath. Keep a little space free for the next color.</p></li>
+        <li><h3>Finish the picture</h3><p>Fill the last few gaps and step back to see the full design. Take as long as you like.</p></li>
+      </ol>
+    </section>
+    <section class="wrap collection">
+      <div class="section-head">
+        <h2>More games</h2>
+        <a class="help-link" href="/#games">See all <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+      </div>
+      <div class="shelf">
+        <a class="card" href="/pixelants/" data-category="Puzzle">
+          <img src="/pixelants/assets/cover.webp" width="448" height="448" alt="">
+          <span class="new">New</span>
+          <div class="card-copy">
+            <h3>Pixel Ants</h3>
+            <span>Puzzle</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
         </a>
-        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.funspace.diamondcolor" target="_blank" rel="noopener">Get on Google Play</a>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div>
-                <p class="eyebrow">Relaxing puzzle game</p>
-                <h1>Diamond Coloring - Jewel Sort</h1>
-                <p class="intro">Step into a dazzling world of diamonds where creativity meets relaxing puzzle gameplay. Sort, match, and place sparkling gems to reveal beautiful pixel art.</p>
-                <div class="actions">
-                    <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.funspace.diamondcolor" target="_blank" rel="noopener" aria-label="Download Diamond Coloring - Jewel Sort on Google Play">
-                        <img src="/static/img/store_android.png" alt="Get it on Google Play">
-                    </a>
-                    <a class="store-link" href="#how-to-play">How to Play</a>
-                </div>
-                <div class="meta" aria-label="Game stats">
-                    <div class="meta-item">
-                        <span class="meta-value">4.8+</span>
-                        <span class="meta-label">Star rating</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-value">5K+</span>
-                        <span class="meta-label">Downloads</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-value">Puzzle</span>
-                        <span class="meta-label">Category</span>
-                    </div>
-                    <div class="meta-item">
-                        <span class="meta-value">Everyone</span>
-                        <span class="meta-label">Content rating</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="phone-stage" aria-label="Diamond Coloring gameplay preview">
-                <div class="phone">
-                    <div class="game-preview">
-                        <img class="game-screenshot" src="/diamondcolor/assets/screenshot-1.png" alt="Diamond Coloring gameplay screenshot">
-                    </div>
-                </div>
-                <div class="float-card">
-                    <img class="mini-shot" src="/diamondcolor/assets/screenshot-2.png" alt="Diamond Coloring pixel art screenshot">
-                    <span>Sort gems and uncover pixel art.</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-to-play">
-            <div class="section-head">
-                <h2>How to Play</h2>
-                <p>Easy taps, satisfying sorting, and no time limits. Each move brings the artwork closer to completion.</p>
-            </div>
-            <div class="steps">
-                <article class="step">
-                    <div class="icon">1</div>
-                    <h3>Tap to Sort</h3>
-                    <p>Move diamonds into matching color zones and keep the board tidy.</p>
-                </article>
-                <article class="step">
-                    <div class="icon">2</div>
-                    <h3>Plan the Tray</h3>
-                    <p>Organize your gems carefully so every placement opens the next move.</p>
-                </article>
-                <article class="step">
-                    <div class="icon">3</div>
-                    <h3>Place Gems</h3>
-                    <p>Complete diamond placements to fill the canvas with sparkling color.</p>
-                </article>
-                <article class="step">
-                    <div class="icon">4</div>
-                    <h3>Reveal Art</h3>
-                    <p>Finish the level and enjoy a calm, stress-free pixel art reveal.</p>
-                </article>
-            </div>
-        </section>
-
-        <section>
-            <div class="section-head">
-                <h2>Game Features</h2>
-                <p>A polished jewel sorting puzzle built for short breaks, focused play, and relaxing creative sessions.</p>
-            </div>
-            <div class="features">
-                <article class="feature">
-                    <div class="icon">+</div>
-                    <h3>Hundreds of Levels</h3>
-                    <p>Fresh themes and regular updates keep the coloring puzzles feeling new.</p>
-                </article>
-                <article class="feature">
-                    <div class="icon">*</div>
-                    <h3>Vibrant Effects</h3>
-                    <p>Bright diamonds, smooth feedback, and satisfying visual progress.</p>
-                </article>
-                <article class="feature">
-                    <div class="icon">Wi</div>
-                    <h3>No Wi-Fi Needed</h3>
-                    <p>Play anytime and anywhere, whether you have a connection or not.</p>
-                </article>
-                <article class="feature">
-                    <div class="icon">OK</div>
-                    <h3>Fun for All Ages</h3>
-                    <p>Simple to learn, gentle to play, and rewarding for puzzle fans.</p>
-                </article>
-            </div>
-        </section>
-
-        <section>
-            <div class="showcase">
-                <div class="showcase-media">
-                    <img src="/diamondcolor/assets/screenshot-1.png" alt="Diamond Coloring gameplay screenshot 1">
-                    <img src="/diamondcolor/assets/screenshot-2.png" alt="Diamond Coloring gameplay screenshot 2">
-                    <img src="/diamondcolor/assets/screenshot-3.png" alt="Diamond Coloring gameplay screenshot 3">
-                    <img src="/diamondcolor/assets/screenshot-4.png" alt="Diamond Coloring gameplay screenshot 4">
-                </div>
-                <div class="showcase-content">
-                    <h2>Color, logic, and sparkle in one puzzle.</h2>
-                    <p class="intro">Diamond Coloring - Jewel Sort helps players unwind while keeping the mind engaged with focus, spatial thinking, and satisfying progress.</p>
-                    <ul>
-                        <li>Boost focus, logic, and spatial thinking through color sorting.</li>
-                        <li>Relax with soothing gameplay and no timer pressure.</li>
-                        <li>Enjoy quick breaks or longer creative puzzle sessions.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="cta">
-                <div>
-                    <h2>Download Diamond Color and start a sparkling puzzle journey.</h2>
-                    <p>Updated Apr 30, 2026 with more levels, performance improvements, and bug fixes.</p>
-                </div>
-                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.funspace.diamondcolor" target="_blank" rel="noopener" aria-label="Download on Google Play">
-                    <img src="/static/img/store_android.png" alt="Get it on Google Play">
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>Fun Space Limited · Support: <a href="mailto:tinytapgame@gmail.com">tinytapgame@gmail.com</a> · <a target="_blank" rel="noopener" href="https://www.minigame.io/privacy_lite.html">Privacy Policy</a> · <a target="_blank" rel="noopener" href="https://www.minigame.io/terms-of-service.html">Terms of Service</a></p>
-    </footer>
-</div>
+        <a class="card" href="/dogdoku/" data-category="Puzzle">
+          <img src="/dogdoku/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Dogdoku</h3>
+            <span>Puzzle</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/yarnmerge/" data-category="Match">
+          <img src="/yarnmerge/assets/cover.webp" width="448" height="448" alt="">
+          <span class="new">New</span>
+          <div class="card-copy">
+            <h3>Yarn Merge</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/skewer/" data-category="Match">
+          <img src="/skewer/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Skewer Master</h3>
+            <span>Match</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+        <a class="card" href="/hole/" data-category="Arcade">
+          <img src="/hole/assets/cover.webp" width="448" height="448" alt="">
+          <div class="card-copy">
+            <h3>Hole Swallow All</h3>
+            <span>Arcade</span>
+            <svg class="icon arrow" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg>
+          </div>
+        </a>
+      </div>
+    </section>
+    <p class="game-help">Need help with Diamond Coloring? <a href="mailto:tinytapgame@gmail.com?subject=Diamond%20Coloring%20support">Contact support</a></p>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="/" aria-label="FunSpace home">
+        <img src="/assets/brand/icon.webp" alt="FunSpace" width="86" height="86">
+      </a>
+      <span>© Fun Space Limited</span>
+      <nav aria-label="Footer">
+        <a href="/fun/">About Us</a>
+        <a href="/#support">Support</a>
+        <a href="/privacy_lite.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

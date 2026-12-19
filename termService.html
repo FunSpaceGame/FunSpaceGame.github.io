@@ -1,22 +1,32 @@
-<!DOCTYPE html>
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta content="”yes”" name="”apple-mobile-web-app-capable”">
-<meta content="”black”" name="”apple-mobile-web-app-status-bar-style”">
-<meta content="”telephone=no”" name="”format-detection”">
-<title>FunSpace</title>
-<style type="text/css">
-.wrap{ width: 86vw; text-align: left; margin:10vw auto; font-family: Arial; -webkit-touch-callout: none; -webkit-user-select: none;  user-select:none; }
-h2{ font-weight: bolder; text-align: center; font-size: 6vw; line-height: 10vw; }
-h3{ font-weight: bolder; margin-bottom: 2vw; line-height: 6vw; font-size: 3.5vw; }
-p{ font-size: 3.5vw; line-height: 6vw; color: #333;  }
-</style>
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Service | FunSpace</title>
+    <link rel="icon" href="/assets/brand/icon.webp">
+    <link rel="stylesheet" href="/assets/reading.css">
+    <script>
+        const locale = new URLSearchParams(location.search).get('lid') || location.hash.slice(1);
+        const chinese = locale === 'cn' || (locale !== 'en' && /^zh/i.test(navigator.language));
+        document.documentElement.lang = chinese ? 'zh-CN' : 'en';
+    </script>
 </head>
 <body>
-<div class="wrap" id="en" style="display:none">
-<div class="main termsService" id="main">
-<h2>FunSpace TERMS OF SERVICE</h2>
+<header id="top">
+    <nav aria-label="FunSpace">
+        <a class="brand" href="/"><img src="/assets/brand/icon.webp" width="54" height="54" alt="FunSpace home"></a>
+        <a href="/#games">All games</a>
+        <a href="/#support">Support</a>
+    </nav>
+</header>
+<main id="main">
+    <nav class="languages" aria-label="Language">
+        <a href="?lid=en#en" lang="en">English</a>
+        <a href="?lid=cn#cn" lang="zh-CN">简体中文</a>
+    </nav>
+<article id="en" lang="en">
+<h1>FunSpace TERMS OF SERVICE</h1>
 <p>
 </p><p> The “FunSpace SERVICE AGREEMENT” (hereinafter referred to as the “agreement”) is
 jointly concluded by you and FunSpace game service provider FunSpace (Beijing) Information
@@ -42,7 +52,7 @@ deemed to be your understanding and acceptance of the relevant changes. The deve
 the user agree, understand and abide by the following terms and conditions, which not only
 apply to the FunSpace game service, but also apply to the developer’s other related services
 in the case of similar and relevant circumstances, and are binding. </p>
-<h3> Chapter 1 definition </h3>
+<h2> Chapter 1 definition </h2>
 <p> Unless otherwise stated, the following terms have the following meanings in this
 agreement: </p>
 <p> 1.1 This agreement: refers to the body of this agreement, the rules of the game and
@@ -83,7 +93,7 @@ registration system, the game data under your game account, and other informatio
 provide to FunSpace during the use of FunSpace game services or the information and data that
 FunSpace needs to collect based on considerations such as security and user experience
 optimization. </p>
-<h3> Chapter 2 Declaration of Intellectual Property Rights </h3>
+<h2> Chapter 2 Declaration of Intellectual Property Rights </h2>
 <p> 2.1 FunSpace enjoys the ownership of the FunSpace game itself and the components of the
 FunSpace game and all related intellectual property rights, except for the rights that third-
 party rights holders should enjoy in accordance with legal provisions or other agreements.
@@ -99,7 +109,7 @@ agreement. Any infringement of the intellectual property rights enjoyed by any t
 due to your violation of the provisions of this agreement or other unilateral reasons shall
 be solely your responsibility and shall compensate FunSpace for any losses suffered.
 </p>
-<h3> Chapter 3 Acquisition, Use and Custody of Game Accounts </h3>
+<h2> Chapter 3 Acquisition, Use and Custody of Game Accounts </h2>
 <p> 3.1 Obtaining Game Accounts </p>
 <p> (1) If you need to use and enjoy FunSpace games and FunSpace game services, you must
 fully agree to the terms of this agreement, in accordance with the “Interim Measures for
@@ -177,7 +187,7 @@ rights and interests, FunSpace agree according to the requirement of the adminis
 and judicial organs to provide you with account registrant certificate, the original
 registration information and other necessary assistance and support, and according to the
 information needs and provide the relevant evidence to the departments. </p>
-<h3> Chapter 4 Collection, Use and Protection of User Information </h3>
+<h2> Chapter 4 Collection, Use and Protection of User Information </h2>
 <p> 4.1 You agree and authorize FunSpace to collect and use your user information for the
 purpose of performing this agreement. The collection, use, sharing, storage and management
 of personal information contained in your user information by FunSpace will comply with the
@@ -186,7 +196,7 @@ FunSpace PRIVACY POLICY published by FunSpace and relevant laws and regulations.
 disclose your various property accounts, bank CARDS, credit CARDS, corresponding passwords
 and other important materials and information to others, any loss caused thereby will be
 borne by you. </p>
-<h3> Chapter 5 FunSpace Games and FunSpace Game Services </h3>
+<h2> Chapter 5 FunSpace Games and FunSpace Game Services </h2>
 <p> 5.1 You can only use FunSpace games and FunSpace game services for non-commercial
 purposes by: </p>
 <p> (1) receive, download, install, start, upgrade, login, display, run and/or take
@@ -327,7 +337,7 @@ and instructions under the guidance of their legal guardians; Other players shou
 publishing or producing any harmful content to the physical and mental health of minors in
 the process of using FunSpace game services, so as to jointly create a healthy game
 environment. </p>
-<h3> Chapter 6 User Behavior Norms </h3>
+<h2> Chapter 6 User Behavior Norms </h2>
 <p> 6.1 You fully understand and agree that you are responsible for all actions under
 your game account, including any actions you take and any consequences arising therefrom.
 You shall make your own judgment on the content in FunSpace games and assume all risks arising
@@ -469,7 +479,7 @@ alternately. </p>
 provisions, FunSpace shall have the right to impose sanctions on all accounts and roles of
 such user, including but not limited to suspension, termination and deletion of all
 accounts of such user. </p>
-<h3> Chapter 7 Download and Install The Software </h3>
+<h2> Chapter 7 Download and Install The Software </h2>
 <p> 7.1 You may need to download and install relevant software to use the FunSpace game
 service. You can obtain the software directly from the relevant websites of FunSpace or from
 the third-party platform authorized by FunSpace. If you obtain a FunSpace game or a game with the
@@ -495,7 +505,7 @@ functional effects of the software without special notice to you. </p>
 software may not be available. FunSpace does not guarantee that the old version of the
 software and the corresponding customer service will continue to be available. Please check
 and download the latest version at any time. </p>
-<h3> Chapter 8 Disclaimer </h3>
+<h2> Chapter 8 Disclaimer </h2>
 <p> 8.1 FunSpace games and FunSpace game services are subject to the actual situation and
 version provided to you. FunSpace does not guarantee that FunSpace games and FunSpace game services
 will be error free and uninterrupted, that all defects have been corrected, or that FunSpace
@@ -544,17 +554,17 @@ result, the recharge and game data in one operating system may not be transferre
 another operating system smoothly. The risk of top-up loss and game data loss caused by
 your switching between different systems shall be borne by you, and FunSpace shall not be
 required to bear any responsibility. </p>
-<h3> Chapter 9 Privacy Policy </h3>
+<h2> Chapter 9 Privacy Policy </h2>
 <p> 9.1 FunSpace will take reasonable measures to protect users’ personal privacy
 information. Except as otherwise stipulated in this agreement, FunSpace game service will
 follow FunSpace’s uniform announced 《FunSpace PRIVACY POLICY》. </p>
-<h3> Chapter 10 Legal Supervision </h3>
+<h2> Chapter 10 Legal Supervision </h2>
 <p> 10.1 You should abide by local laws and regulations and respect local customs when
 using FunSpace game services. If your act in violation of local laws, regulations or moral
 customs, you are solely responsible for this. </p>
 <p> 10.2 You should avoid involving FunSpace in any dispute due to the use of FunSpace game
 services, otherwise FunSpace has the right to suspend or terminate your service. </p>
-<h3> Chapter 11 Jurisdiction and Application of Law </h3>
+<h2> Chapter 11 Jurisdiction and Application of Law </h2>
 <p> 11.1 This agreement is signed in Haidian District, Beijing, People’s Republic of
 China. </p>
 <p> 11.2 This agreement shall be governed by the laws and regulations of the People’s
@@ -568,19 +578,17 @@ only and have no actual meaning and cannot be used as the basis for interpretati
 meaning of this agreement. </p>
 <p> 11.5 No matter what causes some of the provisions of this agreement to be invalid,
 the remaining provisions shall remain valid and binding upon the parties. </p>
-<h3> Chapter 12 Others </h3>
+<h2> Chapter 12 Others </h2>
 <p> 12.1 According to the advice on healthy games from the General Administration of
 Press and Publication, FunSpace reminds you: resist bad games and reject pirated games; pay
 attention to self-protection, beware of being cheated; moderate play is good for the brain,
 but addiction is bad for the body. </p>
-</div>
-</div>
-<div class="wrap" id="cn" style="display: block;">
-<div class="main">
-<h2>FunSpace服务协议</h2>
+</article>
+<article id="cn" lang="zh-CN">
+<h1>FunSpace服务协议</h1>
 <p>《FunSpace服务协议》（以下简称“本协议”）由您与FunSpace游戏服务提供方北京微点互娱科技有限公司公司共同缔结，本协议具有合同效力。为保障您的合法权益，请您在同意并接受本协议所有条款前务必审慎阅读、充分理解各条款内容，特别是免除或限制责任的条款，以及开通或使用某项服务的单独协议。限制、免责条款可能以黑体加粗形式提示您注意。当您在线点击登录游戏后，视为您已详细阅读理解了本协议的全部内容，并同意遵守本协议的规定。除非您已阅读并接受本协议所有条款，否则您无权使用FunSpace游戏服务。您使用FunSpace游戏服务即视为您已阅读并同意签署本协议。</p>
 <p>如果您未满18周岁，请在法定监护人的陪同下阅读本协议，并特别注意未成年人使用条款。</p>
-<p>本协议一旦发生变更，将在FunSpace网站主页http://www.minigame.io上公布变更内容。变更后的服务条款一旦在网站主页上公布即有效代替原来的服务条款，不另行对用户进行个别通知。您若不同意对服务条款的变更，您应停止使用或主动取消相关服务，否则，您的任何对相关服务的登录、查看等行为将被视为您对相关变更条款的理解和接受。开发者和用户同意、理解并遵循以下条款，该部分条款不仅适用于FunSpace游戏服务，若开发者的其他相关服务涉及类似、相关情形的，也同时适用，均有约束力。</p><h3>第一章定义</h3><p>如无特别说明，下列术语在本协议中的含义为：</p>
+<p>本协议一旦发生变更，将在FunSpace网站主页http://www.minigame.io上公布变更内容。变更后的服务条款一旦在网站主页上公布即有效代替原来的服务条款，不另行对用户进行个别通知。您若不同意对服务条款的变更，您应停止使用或主动取消相关服务，否则，您的任何对相关服务的登录、查看等行为将被视为您对相关变更条款的理解和接受。开发者和用户同意、理解并遵循以下条款，该部分条款不仅适用于FunSpace游戏服务，若开发者的其他相关服务涉及类似、相关情形的，也同时适用，均有约束力。</p><h2>第一章定义</h2><p>如无特别说明，下列术语在本协议中的含义为：</p>
 <p>1.1 本协议：指本协议正文、游戏规则及其修订版本。上述内容一经正式发布，即为本协议不可分割的组成部分。本协议同时还包括文化部《网络游戏管理暂行办法》（文化部令第49号）制定的《网络游戏服务格式化协议必备条款》。如本协议与《网络游戏服务格式化协议必备条款》中的任何条款相冲突，冲突内容以《网络游戏服务格式化协议必备条款》中的约定为准。如您需要使用FunSpace提供的其他服务内容，您还应遵守与这些服务有关的服务协议条款，同时这些协议也将构成本协议不可分割的组成部分。</p>
 <p>1.2 游戏规则：指FunSpace游戏服务提供方不时发布并修订的关于FunSpace游戏的用户守则、玩家条例、游戏公告及通知等内容。</p>
 <p>1.3 FunSpace游戏服务提供方：指向您提供FunSpace游戏及其服务的掌游天下（北京）信息技术股份有限公司及其关联公司，在本协议中简称为“FunSpace”。</p>
@@ -592,11 +600,11 @@ but addiction is bad for the body. </p>
 <p>1.9 非法充值：指除FunSpace游戏官方版本内接入的支付渠道之外的其他任何充值渠道进行的充值。</p>
 <p>1.10 虚拟物品：包括但不限于FunSpace游戏内虚拟货币、道具、装备、材料等。</p>
 <p>1.11 用户信息：指您在实名注册系统中注册的信息、您游戏账号下的游戏数据以及其他您在使用FunSpace游戏服务的过程中向FunSpace提供或FunSpace基于安全、用户体验优化等考虑而需收集的信息和数据。</p>
-<h3>第二章知识产权权利声明</h3>
+<h2>第二章知识产权权利声明</h2>
 <p>2.1 FunSpace享有FunSpace游戏本身以及FunSpace游戏组成元素的所有权和全部相关的知识产权，但第三方权利人依照法律规定或其他约定应享有的权利除外。</p>
 <p>2.2 您在使用FunSpace游戏服务中产生的游戏数据的所有权和全部相关的知识产权归FunSpace所有，FunSpace有权处置该游戏数据。</p>
 <p>2.3 本协议不应视为FunSpace向您许可或转让FunSpace游戏和FunSpace游戏组成元素相关的任何权利或利益。</p>
-<p>2.4 就FunSpace游戏和FunSpace游戏组成元素可能涉及的第三方享有的知识产权，您应当以本协议规定的方式进行使用。因您违反本协议规定或其他您单方原因而导致的对任何第三方享有的知识产权的侵权，需由您独立承担责任，并赔偿FunSpace所遭受的任何损失。</p> <h3>第三章游戏账号的取得、使用与保管</h3>
+<p>2.4 就FunSpace游戏和FunSpace游戏组成元素可能涉及的第三方享有的知识产权，您应当以本协议规定的方式进行使用。因您违反本协议规定或其他您单方原因而导致的对任何第三方享有的知识产权的侵权，需由您独立承担责任，并赔偿FunSpace所遭受的任何损失。</p> <h2>第三章游戏账号的取得、使用与保管</h2>
 <p>3.1 游戏账号的取得</p>
 <p>（1） 您如果需要使用和享受FunSpace游戏以及FunSpace游戏服务，则您必须完全同意本协议条款，按照《网络游戏管理暂行规定》及文化部《网络游戏服务格式化协议必备条款》的要求，并按照注册页面的要求完成注册程序，包括但不限于输入正确的基本资料和信息。用户承诺以其真实身份注册，包括但不限于按照FunSpace游戏的要求进行实名认证并同意将所填写的信息交由第三方机构进行校验，并保证其所提供的资料和信息是真实、完整、有效的，用户依据法律规定及本协议约定对所提供的信息承担相应的法律责任。</p>
 <p>（2） 您注册成功，会得到相应的账号，即可登录游戏和/或使用相关服务。</p>
@@ -611,9 +619,9 @@ but addiction is bad for the body. </p>
 <p>（5）您充分理解并同意，若FunSpace按照相关业务规则限制、冻结或终止您的游戏账号的使用，可能会导致您游戏账号下游戏数据及相关信息被删除，以及相关权益的丧失，该损失由您自行承担，对此FunSpace不承担任何责任。</p>
 <p>（6）您充分理解并同意，为高效利用服务器资源，如果您长期未使用游戏账号登录FunSpace游戏，FunSpace有权视需要，在提前通知的情况下，对该游戏账号及其账号下的游戏数据及相关信息采取删除等处置措施，上述处置可能导致您对该游戏账号下相关权益的丧失，对此FunSpace不承担任何责任。</p>
 <p>（7） 如果您为了维护您的合法权益，向FunSpace提供与所注册的身份信息相一致的个人有效身份信息时，FunSpace同意根据行政机关和司法机关的要求为您提供账号注册人证明、原始注册信息等必要的协助和支持，并根据需要向该等部门提供相关证据信息资料。</p>
-<h3>第四章用户信息收集、使用及保护</h3>
+<h2>第四章用户信息收集、使用及保护</h2>
 <p>4.1 您同意并授权FunSpace为履行本协议之目的收集和使用您的用户信息。FunSpace对您的用户信息所包含的个人信息的收集、使用、分享、保存和管理将遵守FunSpace统一公布的《FunSpace隐私政策》以及相关法律法规的规定。</p>
-<p>4.2 您充分理解并同意：若您在使用FunSpace游戏服务中向他人透露自己的各类财产帐户、银行卡、信用卡及对应密码等重要资料和信息，因此所产生的任何损失将由您自行承担。</p> <h3>第五章FunSpace游戏和FunSpace游戏服务</h3>
+<p>4.2 您充分理解并同意：若您在使用FunSpace游戏服务中向他人透露自己的各类财产帐户、银行卡、信用卡及对应密码等重要资料和信息，因此所产生的任何损失将由您自行承担。</p> <h2>第五章FunSpace游戏和FunSpace游戏服务</h2>
 <p>5.1 您仅可为非商业目的通过以下方式使用FunSpace游戏和FunSpace游戏服务：</p>
 <p>（1） 接收、下载、安装、启动、升级、登录、显示、运行和/或截屏FunSpace游戏；</p>
 <p>（2） 创建游戏角色，设置网名，查阅游戏规则、用户个人资料、游戏对局结果，设置游戏参数，在游戏中通过正当途径购买、使用、赠送虚拟物品等。</p>
@@ -642,7 +650,7 @@ but addiction is bad for the body. </p>
 <p>（4）网络提供商线路或其它故障；</p>
 <p>（5）在紧急情况下为维护国家安全或其他用户及第三者之人身安全；</p>
 <p>（6）不可抗力及其他第三方原因。</p>
-<p>5.15 FunSpace将按照相关法律法规和本协议的规定，采取切实有效的措施保护未成年人在使用FunSpace游戏服务过程中的合法权益，包括可能采取技术措施、禁止未成年人接触不适宜的游戏或者游戏功能、限制未成年人的游戏时间、预防未成年人沉迷网络。作为游戏规则的一部分，FunSpace还将在适当位置发布FunSpace游戏用户指引和警示说明，包括游戏内容介绍、正确使用游戏的方法以及防止危害发生的方法。所有未成年人用户都应在法定监护人的指导下仔细阅读并遵照执行这些指引和说明；其他玩家在使用FunSpace游戏服务的过程中应避免发布、产生任何有损未成年人身心健康的内容，共同营造健康游戏环境。</p><h3>第六章用户行为规范</h3><p>6.1 您充分了解并同意，您必须为自己游戏账号下的一切行为负责，包括您的任何操作行为以及由此产生的任何后果。您应对FunSpace游戏中的内容自行加以判断，并承担因使用FunSpace游戏服务而引起的所有风险，包括因对FunSpace游戏内容的正确性、完整性或实用性的依赖而产生的风险。FunSpace无法且不会对因前述风险而导致的任何损失或损害而承担责任。</p>
+<p>5.15 FunSpace将按照相关法律法规和本协议的规定，采取切实有效的措施保护未成年人在使用FunSpace游戏服务过程中的合法权益，包括可能采取技术措施、禁止未成年人接触不适宜的游戏或者游戏功能、限制未成年人的游戏时间、预防未成年人沉迷网络。作为游戏规则的一部分，FunSpace还将在适当位置发布FunSpace游戏用户指引和警示说明，包括游戏内容介绍、正确使用游戏的方法以及防止危害发生的方法。所有未成年人用户都应在法定监护人的指导下仔细阅读并遵照执行这些指引和说明；其他玩家在使用FunSpace游戏服务的过程中应避免发布、产生任何有损未成年人身心健康的内容，共同营造健康游戏环境。</p><h2>第六章用户行为规范</h2><p>6.1 您充分了解并同意，您必须为自己游戏账号下的一切行为负责，包括您的任何操作行为以及由此产生的任何后果。您应对FunSpace游戏中的内容自行加以判断，并承担因使用FunSpace游戏服务而引起的所有风险，包括因对FunSpace游戏内容的正确性、完整性或实用性的依赖而产生的风险。FunSpace无法且不会对因前述风险而导致的任何损失或损害而承担责任。</p>
 <p>6.2 您除了可以按照本协议的约定使用FunSpace游戏服务之外，不得进行任何侵犯FunSpace游戏和FunSpace游戏组成元素相关的知识产权的行为，或者进行其他的有损于FunSpace或其他第三方合法权益的行为。</p>
 <p>6.3 除非法律允许或FunSpace书面许可，您在使用FunSpace游戏服务过程中不得实施包括但不限于下列行为：</p>
 <p>（1） 删除游戏及其他副本上所有关于版权的信息、内容；</p>
@@ -684,34 +692,27 @@ but addiction is bad for the body. </p>
 <p>（6） 永久性地、不可撤销地将您非法获取的积分、等级和/或荣誉取消或清零。</p>
 <p>（7）永久性地、不可撤销地删除您当前使用的帐号项下的所有游戏道具、游戏装备、游戏币、积分、等级、荣誉等资料以及相应的游戏数据。</p>
 <p>（8） 永久性地、不可撤销地禁止您凭借在当前使用的帐号登录应用，并删除、清空该帐号在应用当中产生的所有数据、游戏币、道具、装备等资料。</p>
-<p>（9） 采取上列措施之外的其他措施。</p>FunSpace可能会连续地、间断地或者交替地采取前述措施当中的一种或几种。<p></p>同一用户若有任一账号或角色存在违反本协议及其他相关规定的，FunSpace有权对该用户下的所有账号及角色予以制裁，包括但不限于中止、终止、删除该用户下所有账号。<p></p><h3>第七章软件的下载和安装</h3><p>7.1 使用FunSpace游戏服务可能需要下载并安装相关软件，您可以直接从FunSpace的相关网站上获取该软件，也可以从得到FunSpace授权的第三方平台获取。如果您从未经FunSpace授权的第三方平台获取FunSpace游戏或与FunSpace游戏名称相同的游戏，将视为您未获取FunSpace授权，FunSpace无法保证该游戏能正常使用，并对因此给您造成的损失不予负责。</p>
+<p>（9） 采取上列措施之外的其他措施。</p>FunSpace可能会连续地、间断地或者交替地采取前述措施当中的一种或几种。<p></p>同一用户若有任一账号或角色存在违反本协议及其他相关规定的，FunSpace有权对该用户下的所有账号及角色予以制裁，包括但不限于中止、终止、删除该用户下所有账号。<p></p><h2>第七章软件的下载和安装</h2><p>7.1 使用FunSpace游戏服务可能需要下载并安装相关软件，您可以直接从FunSpace的相关网站上获取该软件，也可以从得到FunSpace授权的第三方平台获取。如果您从未经FunSpace授权的第三方平台获取FunSpace游戏或与FunSpace游戏名称相同的游戏，将视为您未获取FunSpace授权，FunSpace无法保证该游戏能正常使用，并对因此给您造成的损失不予负责。</p>
 <p>7.2 FunSpace可能为不同的终端设备或操作系统开发了不同的软件版本，包括但不限于iOS、Android、Windows phone等多个应用版本，您应当根据实际情况选择下载合适的版本进行安装，下载安装程序后，您需要按照该程序提示的步骤正确安装。</p>
 <p>7.3 未提供更加安全的服务，在软件安装时，FunSpace可能推荐您安装其他软件，您可以选择安装或不安装。</p>
 <p>7.4 如果您不再需要使用该软件或需要安装新版本，可以自行卸载。如果您愿意帮助FunSpace改进产品服务，请告知卸载原因。</p>
 <p>7.5 为了保证FunSpace游戏服务的安全性和功能的一致性，FunSpace有权不经向您特别通知而对软件进行更新，或者对软件的部分功能效果进行改变或限制。</p>
-<p>7.6 软件新版本发布后，旧版本的软件可能无法使用，FunSpace不保证旧版本软件及相应的客户服务继续可用，请您随时核对并下载最新版本。</p><h3>第八章免责声明</h3><p>8.1 FunSpace游戏和FunSpace游戏服务以实际提供给您的情况和版本为准。FunSpace不保证：FunSpace游戏和FunSpace游戏服务无错误及不会中断、所有缺陷已被更正、或FunSpace游戏和FunSpace游戏服务不会受到病毒或任何其他因素的损害。除非有法律明确规定，FunSpace在此明确声明不承担任何明示或默示的担保责任，包括但不限于对FunSpace游戏和FunSpace游戏服务的性能、适用性或不侵权的担保。</p>
+<p>7.6 软件新版本发布后，旧版本的软件可能无法使用，FunSpace不保证旧版本软件及相应的客户服务继续可用，请您随时核对并下载最新版本。</p><h2>第八章免责声明</h2><p>8.1 FunSpace游戏和FunSpace游戏服务以实际提供给您的情况和版本为准。FunSpace不保证：FunSpace游戏和FunSpace游戏服务无错误及不会中断、所有缺陷已被更正、或FunSpace游戏和FunSpace游戏服务不会受到病毒或任何其他因素的损害。除非有法律明确规定，FunSpace在此明确声明不承担任何明示或默示的担保责任，包括但不限于对FunSpace游戏和FunSpace游戏服务的性能、适用性或不侵权的担保。</p>
 <p>8.2 在任何情况下，FunSpace不对因不可抗力导致的您在使用FunSpace游戏和FunSpace游戏服务过程中遭受的损失承担责任。该等不可抗力事件包括但不限于国家法律、法规、政策即国家机关的命令或其他的诸如地震、火灾、雪灾、海啸、台风、罢工、战争等不可预测、不可避免且不可克服的事件。</p>
 <p>8.3 FunSpace可根据其知悉或掌握的资料或信息独立决定随时变更、终止、中止您对任何FunSpace游戏和FunSpace游戏服务的使用，无须向您发出任何提前通知，但根据法律法规规定、本协议约定或您与FunSpace的约定需要提前通知的除外。若因您的行为违反法律法规的规定或本协议的规定，FunSpace根据相关规定终止、中止您使用任何FunSpace游戏和FunSpace游戏服务，则FunSpace无需向您承担任何责任，且有权要求您承担相应责任。</p>
 <p>8.4 FunSpace游戏和FunSpace游戏服务可能因游戏软件BUG（又称漏洞、缺陷等）、版本更新缺陷、第三方病毒攻击、互联网连接或其他任何因素导致您的游戏角色、游戏道具、游戏装备及游戏币等账号数据发生异常。在数据异常的原因未得到查明前，FunSpace有权暂时冻结该游戏账号；若查明数据异常为非正常游戏行为，FunSpace有权恢复游戏账号数据至异常发生前的原始状态（包括向第三方追回被转移数据），且FunSpace无须向您承担任何责任。</p>
 <p>8.5 FunSpace未授权您从任何第三方通过购买、接受赠与或者其他的方式获得游戏账号、游戏道具、游戏装备、游戏币等，FunSpace不对第三方交易的行为负责，并且不受理因任何第三方交易发生纠纷而带来的申诉。</p>
 <p>8.6 您充分理解到：第三方在FunSpace游戏中投放的广告、链接或者其它形式的推广内容，均是由其自行提供的，您应当自行判断其真实性，FunSpace对其推广内容不作任何明示或者默示的担保。您通过FunSpace或其所链接的网站所购买的服务或商品，其交易行为仅存于您与该商品或服务的提供者之间，与FunSpace无关，FunSpace不承担您与该商品或服务的提供者之间所产生的任何法律责任。</p>
-<p>8.7 您充分理解到：不同操作系统之间存在不互通的客观情况，该客观情况并非FunSpace造成，由此可能导致您在某一操作系统中的充值和游戏数据不能顺利转移到另一操作系统中。由于您在不同系统进行切换造成的充值损失和游戏数据丢失风险应由您自行承担，不得要求FunSpace承担任何责任。</p><h3>第九章隐私政策</h3><p>9.1 FunSpace将会采取合理的措施保护用户的个人隐私信息，除本协议另有约定外，FunSpace游戏服务将遵循FunSpace统一公布的《FunSpace隐私政策》。</p>
+<p>8.7 您充分理解到：不同操作系统之间存在不互通的客观情况，该客观情况并非FunSpace造成，由此可能导致您在某一操作系统中的充值和游戏数据不能顺利转移到另一操作系统中。由于您在不同系统进行切换造成的充值损失和游戏数据丢失风险应由您自行承担，不得要求FunSpace承担任何责任。</p><h2>第九章隐私政策</h2><p>9.1 FunSpace将会采取合理的措施保护用户的个人隐私信息，除本协议另有约定外，FunSpace游戏服务将遵循FunSpace统一公布的《FunSpace隐私政策》。</p>
 <p>第十章法律监管</p>
 <p>10.1 您在使用FunSpace游戏服务过程中应当遵守当地相关的法律法规，并尊重当地的风俗习惯。如果您的行为违反了当地法律法规或道德风俗，您应当为此独立承担责任。</p>
-<p>10.2 您应避免因使用FunSpace游戏服务而使FunSpace卷入任何纠纷，否则FunSpace有权暂停或终止对您的服务。</p><h3>第十一章管辖与法律适用</h3><p>11.1 本协议签订地为中华人民共和国北京市海淀区。</p>
+<p>10.2 您应避免因使用FunSpace游戏服务而使FunSpace卷入任何纠纷，否则FunSpace有权暂停或终止对您的服务。</p><h2>第十一章管辖与法律适用</h2><p>11.1 本协议签订地为中华人民共和国北京市海淀区。</p>
 <p>11.2 本协议适用中华人民共和国的法律和法规。</p>
 <p>11.3 在发生因履行本协议而引起的或与本协议有关的争议时，双方应首先通过友好协商解决争议。协商不成的，任何一方可以向有管辖权的人民法院起诉。</p>
 <p>11.4 本协议所有条款的标题仅为阅读方便，本身无实际含义，不能作为本协议含义解释的依据。</p>
-<p>11.5 本协议条款无论因何种原因而导致部分无效，其余条款仍有效，对各方具有约束力。</p><h3>第十二章其他</h3><p>12.1 根据国家新闻出版总署关于健康游戏的忠告，FunSpace提醒您：抵制不良游戏，拒绝盗版游戏；注意自我保护，谨防受骗上当；适度游戏益脑，沉迷游戏伤身。</p>
-</div>
-</div>
-
-<script type="text/javascript">
-if((navigator.browserLanguage || navigator.language).toLowerCase().indexOf('zh')>-1){
-    document.getElementById("cn").style.display = "block";
-}else{
-    document.getElementById("en").style.display = "block";
-}
-</script>
-
-</body></html>
+<p>11.5 本协议条款无论因何种原因而导致部分无效，其余条款仍有效，对各方具有约束力。</p><h2>第十二章其他</h2><p>12.1 根据国家新闻出版总署关于健康游戏的忠告，FunSpace提醒您：抵制不良游戏，拒绝盗版游戏；注意自我保护，谨防受骗上当；适度游戏益脑，沉迷游戏伤身。</p>
+</article>
+</main>
+<footer><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

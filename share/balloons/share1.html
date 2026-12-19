@@ -1,4 +1,10 @@
-<html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/brand/icon.webp">
+<link rel="stylesheet" href="/assets/site.css">
 
 <meta property="og:url"                content="https://www.minigame.io/share/balloons/share1.html" />
 <meta property="og:image"              content="https://www.minigame.io/share/balloons/share_fb_1.jpg" />
@@ -8,30 +14,29 @@
 <meta property="fb:app_id"			   content="300443448847435" />
 
 <!-- android -->
-<meta property="al:android:url" content="fb300443448847435://thornballoons"> 
+<meta property="al:android:url" content="fb300443448847435://thornballoons">
 <meta property="al:android:package" content="com.funspace.balloonbounce">
 <meta property="al:android:app_name" content="Thorn Balloons">
 <!-- ios -->
-<meta property="al:ios:url" content="fb300443448847435://thornballoons"/> 
+<meta property="al:ios:url" content="fb300443448847435://thornballoons"/>
 <meta property="al:ios:app_store_id" content="1611756991"/>
 <meta property="al:ios:app_name" content="Thorn Balloons"/>
 
 <meta property="al:web:url" content="https://play.google.com/store/apps/details?id=com.funspace.balloonbounce" />
 
-<head>
-<title>Thorn Balloons</title>
+<title>Thorn and Balloons | FunSpace</title>
  <script>
         var u = navigator.userAgent;
         var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1; //android终端
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
- 
+
         var refer = getQueryVariable("referrer");
         if(isAndroid){
             location.href='https://play.google.com/store/apps/details?id=com.funspace.balloonbounce&referrer='+refer
         } else {
             location.href='https://itunes.apple.com/us/app/id1611756991?referrer='+refer
         }
- 
+
         function getQueryVariable(variable)
         {
             var query = window.location.search.substring(1);
@@ -47,7 +52,17 @@
     </script>
 </head>
 
-<body>
+<body class="share">
+  <main class="wrap">
+    <a class="brand" href="/" aria-label="FunSpace home"><img src="/assets/brand/icon.webp" alt="FunSpace"></a>
+    <img src="/balloonbounce/assets/cover.webp" alt="" class="app-icon">
+    <h1>Thorn and Balloons</h1>
+    <div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.funspace.balloonbounce" target="_blank" rel="noopener"><img src="/static/img/store_android.png" width="160" height="50" alt="Get it on Google Play"></a>
+          <a href="https://apps.apple.com/us/app/id1611756991" target="_blank" rel="noopener"><img src="/static/img/store_ios.png" width="160" height="50" alt="Download on the App Store"></a>
+        </div>
+    <a class="button" href="/balloonbounce/">Explore the game</a>
+  </main>
 </body>
 
 </html>
